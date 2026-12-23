@@ -1,0 +1,86 @@
+:root { --noche:#1e0b36; --uva:#6d28d9; --lila:#c9a7ff; --papel:#f6efff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: radial-gradient(circle at 50% 0, #4c1d95, var(--noche) 60%) fixed var(--noche); color: var(--papel); font-family: Nunito, sans-serif; text-align: center; line-height: 1.6; overflow-x: hidden; }
+h1, h2 { font-family: 'Dancing Script', cursive; line-height: 1.2; }
+h1 { font-size: 3rem; }
+h2 { font-size: 2rem; color: var(--lila); margin-bottom: 1rem; }
+main { max-width: 720px; margin: auto; padding: 2rem 1rem 6rem; }
+section { margin-top: 3.5rem; }
+.contador b { display: block; font: 700 6rem/1.1 'Dancing Script', cursive; color: var(--lila); }
+
+#portada { position: fixed; inset: 0; z-index: 5; background: var(--noche); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+.corazon { font-size: 6rem; animation: latir 1.2s infinite; }
+@keyframes latir { 50% { transform: scale(1.18); } }
+
+button { font: 700 1rem Nunito, sans-serif; background: var(--uva); color: #fff; border: 2px solid var(--lila); border-radius: 99px; padding: .8rem 1.6rem; margin: .3rem; cursor: pointer; }
+#sonido { position: fixed; right: 1rem; bottom: 1rem; }
+
+.carta { background: var(--papel); color: var(--noche); padding: 2rem 1.5rem; border-radius: 4px; font-size: 1.1rem; white-space: pre-line; transform: rotate(-1deg); }
+
+details { border-bottom: 1px solid var(--uva); text-align: left; padding: 1rem .5rem; }
+summary { font-weight: 700; cursor: pointer; }
+details p { margin-top: .5rem; color: var(--lila); }
+
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+figure { background: #fff; color: var(--noche); padding: .5rem; transform: rotate(-2deg); }
+figure:nth-child(even) { transform: rotate(2deg); }
+img { width: 100%; aspect-ratio: 9/16; object-fit: contain; background: #000; display: block; }
+figcaption { font: 700 1.2rem 'Dancing Script', cursive; padding-top: .3rem; }
+
+#respuesta { font: 700 2rem 'Dancing Script', cursive; margin-top: 1rem; }
+.lluvia { position: fixed; top: -2rem; font-size: 1.5rem; animation: caer 3.5s linear forwards; pointer-events: none; }
+@keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .corazon, .lluvia { animation: none; } .lluvia { display: none; } }
+
+/* ===== Efectos ===== */
+body { background: linear-gradient(-45deg,#14062b,#4c1d95,#86198f,#1e1b6b) fixed; background-size: 400% 400%; animation: aurora 14s ease infinite; }
+@keyframes aurora { 50% { background-position: 100% 100%; } }
+html, body, button, summary { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 2L28 13Q31 22 23 23Q22 31 13 28Z' fill='%23d8b4fe' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 2 2, auto; }
+#portada { background: radial-gradient(circle,#7e22ce,#1e0b36 70%); }
+h1 { background: linear-gradient(90deg,#fff,#f0abfc,#a78bfa,#fff); background-size: 300%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillo 5s linear infinite; padding: .2em; }
+@keyframes brillo { to { background-position: 300%; } }
+h2, .contador b { text-shadow: 0 0 18px #c026d3; }
+button { background: linear-gradient(90deg,#7c3aed,#db2777,#7c3aed); background-size: 200%; box-shadow: 0 0 18px #c026d3aa; animation: brillo 4s linear infinite; transition: transform .2s; }
+button:hover { transform: scale(1.1); }
+.carta { background: linear-gradient(135deg,#fff,#f3e8ff,#fce7f3); box-shadow: 0 0 35px #d946ef77; }
+details { border: 1px solid #c9a7ff55; border-radius: 16px; margin-bottom: .8rem; background: linear-gradient(120deg,#ffffff1f,#d946ef22); transition: transform .2s; }
+details:hover { transform: translateX(6px); }
+figure { border-radius: 10px; box-shadow: 0 8px 25px #0008; transition: transform .3s, box-shadow .3s; }
+figure:hover { transform: scale(1.08); box-shadow: 0 0 30px #e879f9; position: relative; z-index: 1; }
+.flota, .chispa { position: fixed; pointer-events: none; z-index: 6; }
+.flota { bottom: -3rem; opacity: .6; animation: subir linear forwards; }
+@keyframes subir { to { transform: translate(40px,-115vh) rotate(30deg); } }
+.chispa { animation: chispa .8s ease-out forwards; }
+@keyframes chispa { to { transform: translateY(30px) scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { body, h1, button { animation: none; } .flota, .chispa { display: none; } }
+
+/* ===== Fila de fotos ===== */
+.frase { font: 700 2.4rem 'Dancing Script', cursive; color: #f0abfc; text-shadow: 0 0 18px #c026d3; margin-top: 1rem; }
+.galeria { display: block; overflow: hidden; padding: 1.5rem 0; }
+.fila { display: flex; width: max-content; align-items: flex-start; animation: pasar 40s linear infinite; }
+.fila figure { width: 180px; margin-right: 1rem; flex: none; cursor: pointer; }
+.fila.pausa, .fila:focus-within { animation-play-state: paused; }
+@keyframes pasar { to { transform: translateX(-50%); } }
+figcaption { display: none; }
+.abierta figcaption { display: block; }
+.fila figure.abierta { transform: scale(1.08); box-shadow: 0 0 30px #e879f9; }
+@media (prefers-reduced-motion: reduce) { .galeria { overflow-x: auto; } .fila { animation: none; } }
+
+/* ===== Estilo tarjeta de amor ===== */
+main { max-width: 1000px; position: relative; z-index: 1; }
+.flota { z-index: 0; }
+.tarjeta { position: relative; overflow: hidden; border-radius: 22px; border: 3px solid #fff9; box-shadow: 0 12px 35px #0007, inset 0 0 60px #3b076499; background: radial-gradient(circle at 15% 10%,#ffffff30 0 8%,transparent 9%), radial-gradient(circle at 90% 85%,#f0abfc55 0 12%,transparent 13%), linear-gradient(160deg,#a855f7,#7e22ce 50%,#4c1d95); }
+.hero { max-width: 520px; margin: auto; padding: 1rem 1rem 2rem; }
+.hero h1 { font-size: clamp(2.8rem,11vw,4.5rem); }
+#nube { position: relative; height: 280px; }
+#nube i { position: absolute; font-style: normal; transform: translate(-50%,-50%); animation: latir 1.6s infinite; translate: -50% -50%; }
+.cinta { display: inline-block; background: #fff; color: #6b21a8; font: 700 1.5rem 'Dancing Script', cursive; padding: .3rem 2.5rem; clip-path: polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%); }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.2rem; }
+.tarjetas .tarjeta { padding: 1.5rem 1rem 2rem; transition: transform .3s; }
+.tarjetas .tarjeta:hover { transform: translateY(-10px) rotate(-1.5deg); }
+.tarjeta h3 { font: 700 1.6rem/1.2 'Dancing Script', cursive; margin: .8rem 0; }
+.pareja { width: 80%; filter: drop-shadow(0 4px 0 #fff) drop-shadow(0 6px 8px #0005); }
+.carta { border: 10px double #a855f7; border-radius: 18px; font: 700 1.6rem/1.7 'Dancing Script', cursive; color: #581c87; }
+.video { max-width: 520px; margin: auto; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; border: 4px solid #e9d5ff; box-shadow: 0 0 35px #d946ef; background: #000; }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (prefers-reduced-motion: reduce) { #nube i { animation: none; } }

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Alexa 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<audio id="musica" src="videoplayback.mp4" loop preload="auto"></audio>
+
+<div id="portada">
+  <div class="corazon">💜</div>
+  <h1>Alexa</h1>
+  <p>Tengo algo para ti</p>
+  <button id="abrir">Abrir mi regalo</button>
+</div>
+
+<main>
+  <header class="tarjeta hero">
+    <div id="nube" aria-hidden="true"></div>
+    <h1>Te amo, Mi Niña :3 </h1>
+    <div class="cinta">Feliz primer mes</div>
+    <p class="frase">Un mes más a tu lado 💜</p>
+    <p>24/11/2026 al 24/12/2026</p>
+  </header>
+
+  <section>
+    <h2>Mi carta para ti</h2>
+    <div class="carta">
+      <!-- ✏️ ESCRIBE TU CARTA AQUÍ -->
+      <p>Hace un mes decidimos comenzar algo bonito, sin saber lo increíble que todo iba a ser: tantos momentos y nuevas enseñanzas juntos. Eres una gran chica y soy muy feliz contigo. Te amo, mi hermosa..</p>
+    </div>
+  </section>
+
+  <section>
+    <svg width="0" height="0" aria-hidden="true"><symbol id="pareja" viewBox="0 0 120 90">
+      <g fill="#fff" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 52L26 84H54ZM80 52L66 84H94Z"/><path d="M47 62Q60 74 73 62" fill="none"/>
+        <circle cx="40" cy="36" r="19"/><circle cx="80" cy="36" r="19"/><circle cx="99" cy="22" r="8"/>
+        <path d="M22 33Q28 10 56 25Q38 25 22 33Z" fill="#3b0764"/><path d="M62 30Q76 8 100 30Q80 30 62 30Z" fill="#7c3aed"/>
+        <path d="M32 38q3-4 6 0M46 38q3-4 6 0M68 38q3-4 6 0M82 38q3-4 6 0M36 45q4 4 8 0M76 45q4 4 8 0" fill="none"/>
+        <path d="M60 16C45 6 52-2 60 5C68-2 75 6 60 16Z" fill="#f0abfc"/>
+      </g></symbol></svg>
+    <h2>Tarjetitas para ti</h2>
+    <!-- ✏️ CAMBIA LOS TEXTOS DE CADA TARJETA -->
+    <div class="tarjetas">
+      <article class="tarjeta"><svg class="pareja" viewBox="0 0 120 90" aria-hidden="true"><use href="#pareja"/></svg><h3>Feliz primer mes, mi amor</h3>
+        <p>Gracias por este mes lleno de risas y momentos juntos .</p></article>
+      <article class="tarjeta"><svg class="pareja" viewBox="0 0 120 90" aria-hidden="true"><use href="#pareja"/></svg><h3>Lo que me gusta de ti</h3>
+        <p>Tu forma de ser, cómo me haces reír y que con solo conectarte ya me alegras el día.</p></article>
+      <article class="tarjeta"><svg class="pareja" viewBox="0 0 120 90" aria-hidden="true"><use href="#pareja"/></svg><h3>Mi momento favorito</h3>
+        <p>Las noches en llamada contigo, cuando el tiempo se pasa sin darnos cuenta.</p></article>
+      <article class="tarjeta"><svg class="pareja" viewBox="0 0 120 90" aria-hidden="true"><use href="#pareja"/></svg><h3>Mi promesa</h3>
+        <p>Cuidarte, escucharte y estar a tu lado en los días bonitos y en los difíciles.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Nosotros</h2>
+    <!-- ✏️ CAMBIA EL TEXTO DE CADA FOTO -->
+    <p>Toca una foto para ver su mensaje</p>
+    <div class="galeria"><div class="fila">
+      <figure><img src="1.jpg" alt="Nosotros de la mano"><figcaption>Tú y yo</figcaption></figure>
+      <figure><img src="2.jpg" alt="Foto 2"><figcaption>Amo cuando eres tu misma</figcaption></figure>
+      <figure><img src="3.jpg" alt="Foto 3"><figcaption>Amo verte reir</figcaption></figure>
+      <figure><img src="4.jpg" alt="Foto 4"><figcaption>Cuentas conmigo para todo</figcaption></figure>
+      <figure><img src="5.jpg" alt="Foto 5"><figcaption>Vamos a por massss mi amor</figcaption></figure>
+      <figure><img src="6.jpg" alt="Foto 6"><figcaption>Amo como apoyas a tu familia</figcaption></figure>
+      <figure><img src="7.jpg" alt="Foto 7"><figcaption>Amo hasta tus dramas y enojos </figcaption></figure>
+      <figure><img src="8.jpg" alt="Foto 8"><figcaption>Nunca dejes de ser tu</figcaption></figure>
+      <figure><img src="9.jpg" alt="Foto 9"><figcaption>Nuestras partidas</figcaption></figure>
+      <figure><img src="10.jpg" alt="Foto 10"><figcaption>Noches de película</figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="final">
+    <h2>¿Quieres cumplir muchos meses más conmigo?</h2>
+    <button id="si">Sí 💜</button>
+    <button id="obvio">Obvio que sí</button>
+    <p id="respuesta" aria-live="polite"></p>
+  </section>
+</main>
+
+<button id="sonido" hidden>⏸ Música</button>
+
+<script>
+const $ = id => document.getElementById(id);
+const sonido = $('sonido');
+const musica = $('musica');
+const falta = () => sonido.textContent = 'Falta videoplayback.mp4';
+musica.onerror = falta;
+musica.onplay = () => sonido.textContent = '⏸ Música';
+musica.onpause = () => sonido.textContent = '▶ Música';
+const tocar = () => musica.play().catch(() => musica.error ? falta() : sonido.textContent = '▶ Música');
+
+// Fila de fotos: se duplica para que no termine nunca
+const fila = document.querySelector('.fila');
+[...fila.children].forEach(f => fila.append(f.cloneNode(true)));
+fila.querySelectorAll('figure').forEach(f => {
+  f.tabIndex = 0;
+  f.onclick = () => {
+    const abrir = !f.classList.contains('abierta');
+    fila.querySelectorAll('.abierta').forEach(o => o.classList.remove('abierta'));
+    f.classList.toggle('abierta', abrir);
+    fila.classList.toggle('pausa', abrir);
+  };
+  f.onkeydown = e => { if (e.key === 'Enter') f.click(); };
+});
+
+$('abrir').onclick = () => {
+  $('portada').remove();
+  sonido.hidden = false;
+  tocar();
+};
+sonido.onclick = () => musica.paused ? tocar() : musica.pause();
+
+// Nube de corazones en forma de corazón
+for (let i = 0; i < 90; i++) {
+  const t = i / 90 * 2 * Math.PI, k = .8 + Math.random() * .3;
+  const c = document.createElement('i');
+  c.textContent = ['💜','🤍','💜','💗'][i % 4];
+  c.style.left = 50 + 16 * Math.sin(t) ** 3 * k * 2.8 + '%';
+  c.style.top = 45 - (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * k * 2.7 + '%';
+  c.style.fontSize = 10 + Math.random() * 16 + 'px';
+  $('nube').append(c);
+}
+
+function celebrar() {
+  $('respuesta').textContent = 'Te amo, Alexa 💜'; // ✏️ tu respuesta
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('span');
+    c.className = 'lluvia';
+    c.textContent = '💜';
+    c.style.left = Math.random() * 95 + 'vw';
+    c.style.animationDelay = Math.random() * 2 + 's';
+    document.body.append(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+$('si').onclick = $('obvio').onclick = celebrar;
+
+// Corazones flotantes y brillitos que siguen al mouse o al dedo
+function crear(clase, x, y, tam, vida) {
+  const e = document.createElement('span');
+  e.className = clase;
+  e.textContent = ['💜','💗','✨','🤍','💜'][Math.floor(Math.random() * 5)];
+  e.style.left = x;
+  if (y) e.style.top = y;
+  e.style.fontSize = tam + 'px';
+  if (clase === 'flota') e.style.animationDuration = vida + 's';
+  document.body.append(e);
+  setTimeout(() => e.remove(), vida * 1000);
+}
+setInterval(() => crear('flota', Math.random() * 95 + 'vw', null, 14 + Math.random() * 22, 8), 600);
+let ultimo = 0;
+addEventListener('pointermove', ev => {
+  if (Date.now() - ultimo < 60) return;
+  ultimo = Date.now();
+  crear('chispa', ev.clientX + 8 + 'px', ev.clientY + 8 + 'px', 14, .8);
+});
+addEventListener('pointerdown', ev => {
+  for (let i = 0; i < 6; i++) crear('chispa', ev.clientX + Math.random() * 60 - 30 + 'px', ev.clientY + Math.random() * 60 - 30 + 'px', 20, .8);
+});
+</script>
+</body>
+</html>
